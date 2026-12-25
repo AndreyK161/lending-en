@@ -10,3 +10,23 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    depends_on:
+      api:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    env_file: .env
+    environment:
+      PUBLIC_ORIGIN: https://mrk.prav-buro.com
+    volumes:
+      - lead-data:/app/.data
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  lead-data:

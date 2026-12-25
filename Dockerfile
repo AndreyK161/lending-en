@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm test && npm run build
+RUN npm test && npm run test:api && npm run build
 
 FROM nginx:1.28-alpine AS runtime
 COPY deploy/nginx-container.conf /etc/nginx/conf.d/default.conf

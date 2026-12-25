@@ -24,7 +24,7 @@ export function Quiz() {
     {quiz.completed ? <SuccessStep onRestart={quiz.restart} /> : <>
       <QuizProgress step={quiz.step} />
       {quiz.question ? <QuestionStep key={quiz.question.id} question={quiz.question} selected={quiz.answers[quiz.question.id]} canGoBack={quiz.step > 0} onSelect={quiz.selectAnswer} onNext={quiz.next} onBack={quiz.back} />
-        : <ContactStep contact={quiz.contact} onChange={quiz.setContact} onBack={quiz.back} onComplete={quiz.completeDemo} />}
+        : <ContactStep contact={quiz.contact} onChange={quiz.setContact} onBack={quiz.back} onComplete={quiz.submitLead} sending={quiz.sending} submissionError={quiz.submissionError} locked={quiz.locked} />}
     </>}
   </section>;
 }
