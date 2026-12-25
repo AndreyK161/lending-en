@@ -1,0 +1,54 @@
+.quiz { padding: 27px 34px 31px; border: 1px solid #e4e9f4; border-radius: 27px; background: #fff; box-shadow: 0 14px 36px #0e35781c; scroll-margin-top: 16px; }
+.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; color: #64748b; font-size: 14px; font-weight: 650; }
+.quiz-head strong { color: #0763e7; font-size: 14px; white-space: nowrap; }
+.progress { display: flex; gap: 6px; margin-bottom: 24px; }
+.progress span { height: 5px; flex: 1; border-radius: 8px; background: #e8eef8; }
+.progress span.done { background: #0067f8; }
+.quiz h2 { margin: 0 0 19px; font-size: clamp(23px, 2.4vw, 31px); font-weight: 770; letter-spacing: -.035em; line-height: 1.25; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.answer { position: relative; display: flex; align-items: center; gap: 12px; min-height: 59px; padding: 13px 17px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: #17233c; font-size: 16px; line-height: 1.3; cursor: pointer; transition: background .16s, border-color .16s, box-shadow .16s; }
+.answer:hover { border-color: #8bbaff; background: #f1f7ff; }
+.answer.selected { border-color: #0865f7; background: #eff6ff; box-shadow: 0 0 0 1px #0865f7; }
+.answer input { width: 19px; height: 19px; flex: 0 0 19px; margin: 0; accent-color: #0865f7; cursor: pointer; }
+.controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 18px; }
+.field { display: grid; gap: 7px; line-height: 1.3; color: #52637d; font-size: 14px; font-weight: 650; }
+.field input { width: 100%; padding: 15px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 17px; }
+.field input[aria-invalid="true"] { border-color: #b42318; }
+.channel-label { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+.channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.channel { justify-content: center; text-align: center; padding: 12px 9px; min-height: 53px; font-size: 14px; }
+.channel input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.channel:has(input:focus-visible) { outline: 3px solid #4597ff; outline-offset: 3px; }
+.channel-symbol { font-weight: 800; font-size: 15px; color: #0969f7; }
+.demo-note { font-size: 13px; color: #61728c; line-height: 1.4; margin: 12px 0 0; }
+.form-error { color: #b42318; }
+.success { display: grid; align-content: center; justify-items: center; gap: 11px; text-align: center; min-height: 248px; }
+.success .step-icon { width: 60px; height: 60px; font-size: 32px; border-radius: 50%; }
+.success h2, .success p { margin: 0; max-width: 550px; }
+.success p { color: var(--muted); line-height: 1.55; }
+.success button { margin-top: 7px; }
+@media (max-width: 850px) { .quiz { padding: 23px 22px 24px; } .channels { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) {
+  .quiz { padding: 19px 16px 20px; border-radius: 18px; }
+  .quiz-head, .quiz-head strong { font-size: 12px; }
+  .progress { margin-bottom: 18px; }
+  .quiz h2 { font-size: 23px; margin-bottom: 15px; }
+  .answers { grid-template-columns: 1fr; gap: 8px; }
+  .answer { min-height: 48px; font-size: 15px; padding: 10px 12px; gap: 9px; }
+  .controls { margin-top: 16px; gap: 8px; }
+  .contact-fields { grid-template-columns: 1fr; gap: 10px; }
+  .channel { min-height: 48px; }
+}
+
+/* A native country selector and national number share one iOS-style control. */
+.phone-field { display: flex; align-items: stretch; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.phone-field:focus-within { border-color: #4597ff; box-shadow: 0 0 0 3px #4597ff20; }
+.phone-field-invalid { border-color: #b42318; }
+.country-picker { position: relative; flex-shrink: 0; display: flex; align-items: center; min-width: 106px; border-right: 1px solid var(--line); }
+.country-current { display: flex; align-items: center; gap: 7px; padding: 0 12px; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.country-chevron { color: #64748b; font-size: 18px; }
+.country-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; }
+.country-picker:has(select:focus-visible) { outline: 3px solid #4597ff; outline-offset: 3px; border-radius: 11px 0 0 11px; }
+.phone-field input { min-width: 0; flex: 1; border: 0; border-radius: 0 12px 12px 0; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.phone-field input:focus-visible { outline: none; }

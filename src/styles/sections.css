@@ -1,0 +1,25 @@
+.metrics { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 1fr .85fr 1.15fr; align-items: center; margin: 0 0 15px; padding: 17px 0; border: 1px solid #759bd070; border-radius: 20px; background: linear-gradient(110deg, #204b80 0%, #153866 49%, #183f73 100%); box-shadow: 0 12px 28px #06192e30, inset 0 1px 0 #ffffff20; text-align: center; }
+.metrics::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(ellipse at 14% 0%, #a7d2ff18, transparent 58%), radial-gradient(ellipse at 95% 100%, #6aa8ff14, transparent 54%); }
+.metric { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; padding: 2px 12px; min-width: 0; }
+.metric + .metric { border-left: 1px solid #b9d6ff36; }
+.metric strong { color: #c6e2ff; font-family: "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif; font-size: clamp(25px, 3vw, 37px); font-weight: 800; line-height: 1; letter-spacing: -.025em; white-space: nowrap; text-shadow: 0 2px 14px #76b2ff26; }
+.metric span { color: #f2f7ff; font-size: 14px; line-height: 1.35; letter-spacing: .005em; }
+.how { text-align: center; padding-top: 47px; }
+.how h2 { color: #142c53; font-size: clamp(23px, 2.6vw, 32px); font-weight: 850; letter-spacing: -.035em; margin: 0 0 26px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.steps article { position: relative; padding: 0 12px; }
+.steps h3 { margin: 8px 0 5px; font-size: 18px; }
+.steps p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 850px) { .how { padding-top: 36px; } .steps { gap: 15px; } }
+@media (max-width: 540px) {
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; padding: 12px 0; margin-bottom: 10px; border-radius: 16px; }
+  .metric { padding: 1px 5px; gap: 6px; min-height: 62px; }
+  .metric strong { font-size: clamp(18px, 5vw, 25px); white-space: normal; line-height: 1.05; }
+  .metric span { font-size: 12px; line-height: 1.25; color: #eff6ff; }
+  .how h2 { margin-bottom: 20px; font-size: 24px; }
+  .steps { grid-template-columns: 1fr; gap: 16px; text-align: left; }
+  .steps article { display: grid; grid-template-columns: 44px 1fr; column-gap: 13px; align-items: start; padding: 0 10px; }
+  .steps .step-icon { grid-row: span 2; }
+  .steps h3 { margin: 0 0 4px; font-size: 17px; }
+  .steps p { font-size: 14px; }
+}
